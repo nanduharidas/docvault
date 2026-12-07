@@ -14,10 +14,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -45,6 +45,7 @@ jobs:
                 cp "/tmp/docvault_tpl/android/app/src/main/res/${density}/ic_launcher.png" "android/app/src/main/res/${density}/ic_launcher.png"
               fi
             done
+            rm -rf /tmp/docvault_tpl
           fi
 
       - name: Install Flutter dependencies
@@ -60,7 +61,7 @@ jobs:
         run: flutter build apk --release
 
       - name: Upload release APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: docvault-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk

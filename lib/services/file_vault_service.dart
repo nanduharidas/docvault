@@ -166,7 +166,10 @@ class FileVaultService {
     final manifestBytes = utf8.encode(manifestPayload);
     archive.addFile(ArchiveFile.bytes(_manifestFileName, manifestBytes));
 
-    final encodedZip = ZipEncoder().encode(archive);
+    final List<int>? encodedZip = ZipEncoder().encode(archive);
+    if (encodedZip == null) {
+      throw StateError('Failed to encode backup archive.');
+    }
     final tempDir = await getTemporaryDirectory();
     final now = DateTime.now();
     final stamp =

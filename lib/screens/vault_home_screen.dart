@@ -41,6 +41,7 @@ class _VaultHomeScreenState extends ConsumerState<VaultHomeScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(message, textAlign: TextAlign.center),
+          behavior: SnackBarBehavior.floating,
           duration: const Duration(milliseconds: 1800),
           margin: const EdgeInsets.symmetric(
             horizontal: DocVaultSpacing.xl,
