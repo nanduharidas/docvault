@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pdfrx/pdfrx.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -373,7 +373,7 @@ class _DocumentViewerScreenState extends ConsumerState<DocumentViewerScreen> {
                                 : _document.isPdf
                                     ? PdfViewer.file(
                                         _document.filePath,
-                                        params: PdfViewerParams(
+                                        params: const PdfViewerParams(
                                           backgroundColor:
                                               DocVaultColors.surface,
                                         ),
