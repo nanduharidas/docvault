@@ -47,7 +47,7 @@ jobs:
             done
             rm -rf /tmp/docvault_tpl
           fi
-          grep -q "gradle-9.3.1-bin.zip" android/gradle/wrapper/gradle-wrapper.properties
+          grep -q "gradle-9.5.0-bin.zip" android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Install Flutter dependencies
         run: flutter pub get
