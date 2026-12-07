@@ -373,7 +373,7 @@ class _DocumentViewerScreenState extends ConsumerState<DocumentViewerScreen> {
                                 : _document.isPdf
                                     ? PdfViewer.file(
                                         _document.filePath,
-                                        params: const PdfViewerParams(
+                                        params: PdfViewerParams(
                                           backgroundColor:
                                               DocVaultColors.surface,
                                         ),

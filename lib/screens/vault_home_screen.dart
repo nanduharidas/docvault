@@ -450,7 +450,7 @@ class _VaultHomeScreenState extends ConsumerState<VaultHomeScreen> {
                               textAlign: TextAlign.center,
                             ),
                           ),
-                        AsyncData(value: final docs) => docs.isEmpty
+                        AsyncData(:final value) => value.isEmpty
                             ? _EmptyVaultCard(
                                 isFiltering: query.trim().isNotEmpty ||
                                     selectedCategory != null,
@@ -459,16 +459,16 @@ class _VaultHomeScreenState extends ConsumerState<VaultHomeScreen> {
                               )
                             : Column(
                                 children: [
-                                  for (var i = 0; i < docs.length; i++) ...[
+                                  for (var i = 0; i < value.length; i++) ...[
                                     if (i > 0)
                                       const SizedBox(
                                         height: DocVaultSpacing.md,
                                       ),
                                     DocCard(
-                                      document: docs[i],
-                                      onTap: () => _openViewer(docs[i]),
-                                      onTogglePin: () => _togglePin(docs[i]),
-                                      onShare: () => _shareDocument(docs[i]),
+                                      document: value[i],
+                                      onTap: () => _openViewer(value[i]),
+                                      onTogglePin: () => _togglePin(value[i]),
+                                      onShare: () => _shareDocument(value[i]),
                                       onCopyRef: _copyReference,
                                     ),
                                   ],
