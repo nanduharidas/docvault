@@ -47,6 +47,7 @@ jobs:
             done
             rm -rf /tmp/docvault_tpl
           fi
+          grep -q "gradle-8.11.1-bin.zip" android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Install Flutter dependencies
         run: flutter pub get
