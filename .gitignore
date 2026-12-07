@@ -1,0 +1,58 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# VS Code related
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Secrets, API keys & environment files
+.env
+.env.*
+!.env.example
+*secret*
+*api_key*
+*service-account*.json
+google-services.json
+GoogleService-Info.plist
+android/key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Android related
+android/**/gradle-wrapper.jar
+android/.gradle
+android/build/
+android/captures/
+android/local.properties
+android/app/debug
+android/app/profile
+android/app/release
+*.apk
+*.aab

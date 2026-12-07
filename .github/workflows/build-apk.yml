@@ -1,0 +1,67 @@
+name: Build DocVault Android APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: Analyze, Test & Build Release APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Bootstrap Gradle wrapper and fallback launcher icons if missing
+        run: |
+          if [ ! -f android/gradle/wrapper/gradle-wrapper.jar ] || [ ! -f android/app/src/main/res/mipmap-hdpi/ic_launcher.png ]; then
+            flutter create --platforms=android --org com.docvault --project-name docvault /tmp/docvault_tpl
+            mkdir -p android/gradle/wrapper
+            if [ ! -f android/gradle/wrapper/gradle-wrapper.jar ]; then
+              cp /tmp/docvault_tpl/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+              cp /tmp/docvault_tpl/android/gradlew android/gradlew
+              cp /tmp/docvault_tpl/android/gradlew.bat android/gradlew.bat
+              chmod +x android/gradlew
+            fi
+            for density in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              if [ ! -f "android/app/src/main/res/${density}/ic_launcher.png" ]; then
+                mkdir -p "android/app/src/main/res/${density}"
+                cp "/tmp/docvault_tpl/android/app/src/main/res/${density}/ic_launcher.png" "android/app/src/main/res/${density}/ic_launcher.png"
+              fi
+            done
+          fi
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Run static analysis
+        run: flutter analyze
+
+      - name: Run unit tests
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: docvault-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
