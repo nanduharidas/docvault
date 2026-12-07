@@ -59,7 +59,23 @@ jobs:
         run: flutter test
 
       - name: Build release APK
-        run: flutter build apk --release
+        run: |
+          set +e
+          flutter build apk --release > build-apk.log 2>&1
+          rc=$?
+          cat build-apk.log
+          if [ "$rc" -ne 0 ]; then
+            python3 - << 'PY'
+          import pathlib
+          lines = pathlib.Path("build-apk.log").read_text(errors="replace").splitlines()
+          tail = lines[-100:]
+          for idx, start in enumerate(range(0, len(tail), 40), 1):
+              chunk = "\n".join(tail[start:start + 40])
+              encoded = chunk.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+              print(f"::error title=APK Build Error Part {idx}::{encoded}")
+          PY
+            exit "$rc"
+          fi
 
       - name: Upload release APK artifact
         uses: actions/upload-artifact@v6
