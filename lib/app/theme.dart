@@ -322,25 +322,27 @@ abstract final class DocVaultTheme {
       scrim: DocVaultColors.scrim,
     );
 
-    final baseTextTheme = GoogleFonts.plusJakartaSansTextTheme();
-
     return ThemeData(
-      useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: DocVaultColors.canvas,
-      textTheme: baseTextTheme.copyWith(
+      textTheme: TextTheme(
         displayLarge: DocVaultTypography.displayLg(),
+        displayMedium: DocVaultTypography.displayLgMobile(),
         headlineLarge: DocVaultTypography.headlineLg(),
         headlineMedium: DocVaultTypography.headlineMd(),
         titleLarge: DocVaultTypography.titleLg(),
         titleMedium: DocVaultTypography.titleMd(),
+        bodyLarge: DocVaultTypography.bodyMd(),
         bodyMedium: DocVaultTypography.bodyMd(),
         bodySmall: DocVaultTypography.bodySm(),
         labelLarge: DocVaultTypography.labelLg(color: DocVaultColors.onSurface),
         labelMedium: DocVaultTypography.labelMd(),
         labelSmall: DocVaultTypography.labelSm(),
       ),
-      dividerColor: DocVaultColors.outline,
+      dividerTheme: const DividerThemeData(
+        color: DocVaultColors.outline,
+        thickness: 1,
+      ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: DocVaultColors.onSurface,
         contentTextStyle:

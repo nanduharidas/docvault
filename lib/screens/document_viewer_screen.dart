@@ -385,8 +385,9 @@ class _DocumentViewerScreenState extends ConsumerState<DocumentViewerScreen> {
                                           child: Image.file(
                                             File(_document.filePath),
                                             fit: BoxFit.contain,
-                                            errorBuilder: (_, __, ___) =>
-                                                _MissingFileView(
+                                            errorBuilder:
+                                                (context, error, stackTrace) =>
+                                                    _MissingFileView(
                                               onEdit: _editDocument,
                                             ),
                                           ),

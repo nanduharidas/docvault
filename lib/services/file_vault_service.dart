@@ -49,7 +49,6 @@ class FileVaultService {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: const ['pdf', 'png', 'jpg', 'jpeg', 'webp'],
-      allowMultiple: false,
     );
 
     if (result == null || result.files.isEmpty) return null;
@@ -166,10 +165,7 @@ class FileVaultService {
     final manifestBytes = utf8.encode(manifestPayload);
     archive.addFile(ArchiveFile.bytes(_manifestFileName, manifestBytes));
 
-    final List<int>? encodedZip = ZipEncoder().encode(archive);
-    if (encodedZip == null) {
-      throw StateError('Failed to encode backup archive.');
-    }
+    final encodedZip = ZipEncoder().encode(archive);
     final tempDir = await getTemporaryDirectory();
     final now = DateTime.now();
     final stamp =
@@ -186,7 +182,6 @@ class FileVaultService {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: const ['zip'],
-      allowMultiple: false,
     );
 
     if (result == null || result.files.isEmpty) return null;

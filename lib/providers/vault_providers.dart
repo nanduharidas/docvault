@@ -222,8 +222,9 @@ final filteredDocumentsProvider =
 /// Up to 3 pinned documents shown in the Vault Home Pinned Quick-Access Strip.
 final pinnedDocumentsProvider = Provider<List<DocumentItem>>((ref) {
   final allAsync = ref.watch(allDocumentsProvider);
-  return allAsync.maybeWhen(
-    data: (docs) => docs.where((d) => d.isPinned).take(3).toList(),
-    orElse: () => const [],
-  );
+  return switch (allAsync) {
+    AsyncData(:final value) =>
+      value.where((d) => d.isPinned).take(3).toList(),
+    _ => const [],
+  };
 });

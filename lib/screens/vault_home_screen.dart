@@ -421,62 +421,60 @@ class _VaultHomeScreenState extends ConsumerState<VaultHomeScreen> {
                       const SizedBox(height: DocVaultSpacing.lg),
 
                       // Document Card List
-                      filteredDocsAsync.when(
-                        loading: () => const Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: DocVaultSpacing.xxl,
-                          ),
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: DocVaultColors.primary,
+                      switch (filteredDocsAsync) {
+                        AsyncLoading() => const Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: DocVaultSpacing.xxl,
+                            ),
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: DocVaultColors.primary,
+                              ),
                             ),
                           ),
-                        ),
-                        error: (err, _) => Container(
-                          padding: const EdgeInsets.all(DocVaultSpacing.xl),
-                          decoration: BoxDecoration(
-                            color: DocVaultColors.surface,
-                            borderRadius:
-                                BorderRadius.circular(DocVaultRadii.lg),
-                            border: Border.all(color: DocVaultColors.outline),
-                            boxShadow: DocVaultShadows.softShadow,
-                          ),
-                          child: Text(
-                            'Unable to load documents: $err',
-                            style: DocVaultTypography.bodyMd(
-                              color: DocVaultColors.onExpired,
+                        AsyncError(:final error) => Container(
+                            padding: const EdgeInsets.all(DocVaultSpacing.xl),
+                            decoration: BoxDecoration(
+                              color: DocVaultColors.surface,
+                              borderRadius:
+                                  BorderRadius.circular(DocVaultRadii.lg),
+                              border:
+                                  Border.all(color: DocVaultColors.outline),
+                              boxShadow: DocVaultShadows.softShadow,
                             ),
-                            textAlign: TextAlign.center,
+                            child: Text(
+                              'Unable to load documents: $error',
+                              style: DocVaultTypography.bodyMd(
+                                color: DocVaultColors.onExpired,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
                           ),
-                        ),
-                        data: (docs) {
-                          if (docs.isEmpty) {
-                            final isFiltering = query.trim().isNotEmpty ||
-                                selectedCategory != null;
-                            return _EmptyVaultCard(
-                              isFiltering: isFiltering,
-                              onClearFilters: _clearFilters,
-                              onUpload: _openUploadSheet,
-                            );
-                          }
-
-                          return Column(
-                            children: [
-                              for (var i = 0; i < docs.length; i++) ...[
-                                if (i > 0)
-                                  const SizedBox(height: DocVaultSpacing.md),
-                                DocCard(
-                                  document: docs[i],
-                                  onTap: () => _openViewer(docs[i]),
-                                  onTogglePin: () => _togglePin(docs[i]),
-                                  onShare: () => _shareDocument(docs[i]),
-                                  onCopyRef: _copyReference,
-                                ),
-                              ],
-                            ],
-                          );
-                        },
-                      ),
+                        AsyncData(value: final docs) => docs.isEmpty
+                            ? _EmptyVaultCard(
+                                isFiltering: query.trim().isNotEmpty ||
+                                    selectedCategory != null,
+                                onClearFilters: _clearFilters,
+                                onUpload: _openUploadSheet,
+                              )
+                            : Column(
+                                children: [
+                                  for (var i = 0; i < docs.length; i++) ...[
+                                    if (i > 0)
+                                      const SizedBox(
+                                        height: DocVaultSpacing.md,
+                                      ),
+                                    DocCard(
+                                      document: docs[i],
+                                      onTap: () => _openViewer(docs[i]),
+                                      onTogglePin: () => _togglePin(docs[i]),
+                                      onShare: () => _shareDocument(docs[i]),
+                                      onCopyRef: _copyReference,
+                                    ),
+                                  ],
+                                ],
+                              ),
+                      },
                     ],
                   ),
                 ),
